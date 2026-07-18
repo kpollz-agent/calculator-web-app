@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator Web App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calculator">
+    <div class="display" aria-live="polite">
+      <div class="previous" id="previous"></div>
+      <div class="current" id="current">0</div>
+    </div>
+    <div class="history" id="history" aria-label="Calculation history"></div>
+    <div class="keypad" role="group" aria-label="Calculator keypad">
+      <button data-action="clear" class="span-2">AC</button>
+      <button data-action="backspace">⌫</button>
+      <button data-op="/">÷</button>
+      <button data-num="7">7</button>
+      <button data-num="8">8</button>
+      <button data-num="9">9</button>
+      <button data-op="*">×</button>
+      <button data-num="4">4</button>
+      <button data-num="5">5</button>
+      <button data-num="6">6</button>
+      <button data-op="-">−</button>
+      <button data-num="1">1</button>
+      <button data-num="2">2</button>
+      <button data-num="3">3</button>
+      <button data-op="+">+</button>
+      <button data-num="0">0</button>
+      <button data-num=".">.</button>
+      <button data-action="percent">%</button>
+      <button data-action="equals">=</button>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
