@@ -1,0 +1,13 @@
+{
+  "name": "calculator-web-app",
+  "version": "1.0.0",
+  "description": "A simple responsive calculator built with vanilla HTML, CSS, and JS.",
+  "type": "module",
+  "scripts": {
+    "test": "node test.js",
+    "build": "echo 'No build step required for static files.'",
+    "serve": "npx serve ."
+  },
+  "keywords": ["calculator", "vanilla-js", "static"],
+  "license": "MIT"
+}

@@ -1,0 +1,113 @@
+:root {
+  --bg: #f4f7f9;
+  --calc-bg: #ffffff;
+  --text: #222;
+  --muted: #6b7280;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+  color: var(--text);
+}
+
+.calculator {
+  width: min(100%, 380px);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+.display {
+  text-align: right;
+  padding: 1rem 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.previous {
+  min-height: 1.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  word-break: break-all;
+}
+
+.current {
+  min-height: 3rem;
+  font-size: 2.5rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.history {
+  max-height: 90px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.history-entry {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.15rem 0;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 1.1rem 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: #f8fafc;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.05s, background 0.15s;
+}
+
+button:hover { background: #e2e8f0; }
+button:active { transform: scale(0.96); }
+
+button.span-2 { grid-column: span 2; background: var(--danger); color: white; }
+button.span-2:hover { background: var(--danger-hover); }
+
+button[data-action="equals"] {
+  background: var(--accent);
+  color: white;
+}
+button[data-action="equals"]:hover { background: var(--accent-hover); }
+
+button[data-op] { color: var(--accent); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111827;
+    --calc-bg: rgba(31, 41, 55, 0.9);
+    --text: #f9fafb;
+    --muted: #9ca3af;
+  }
+  body { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); }
+  button { background: #374151; }
+  button:hover { background: #4b5563; }
+}
